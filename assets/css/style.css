@@ -1,0 +1,351 @@
+:root {
+    --sidebar-width: 220px;
+    --sidebar-width-collapsed: 80px;
+    --topbar-height: 64px;
+
+    --bg: #0f1115;            /* fond de page */
+    --topbar-bg: #07080a;     /* barre du haut */
+    --surface: #1a1d24;       /* cartes, formulaires */
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #e6e8ec;
+    --muted: #9aa0ab;
+    --accent: #b3262e;        /* rouge du logo */
+
+    --sidebar-bg: #d9d3c5;    /* parchemin */
+    --sidebar-text: #2b2d33;
+}
+
+/* ---------- Page ---------- */
+body {
+    background: var(--bg);
+    color: var(--text);
+    padding-left: var(--sidebar-width);
+    padding-top: var(--topbar-height);
+    transition: padding-left 0.25s ease;
+}
+
+main {
+    padding: 32px;
+}
+
+/* ---------- Menu latéral ---------- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: width 0.25s ease;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+}
+
+.sidebar .logo {
+    height: 80px;
+    width: auto;
+    max-height: none;
+}
+
+.sidebar-toggle {
+    background: none;
+    border: none;
+    color: var(--sidebar-text);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.sidebar-toggle:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px;
+    color: var(--sidebar-text);
+    white-space: nowrap;
+}
+
+.sidebar .nav-link i {
+    width: 24px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--sidebar-text);
+    text-decoration: none;
+}
+
+.sidebar .nav-link.active {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ---------- Barre du haut ---------- */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: var(--sidebar-width);
+    right: 0;
+    height: var(--topbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: var(--topbar-bg);
+    border-bottom: 1px solid var(--border);
+    z-index: 900;
+    transition: left 0.25s ease;
+}
+
+.topbar-search,
+.topbar-signin {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.topbar-search:hover,
+.topbar-signin:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.topbar-search i,
+.topbar-signin i {
+    font-size: 1.2rem;
+}
+
+/* ---------- État réduit : icônes seules ---------- */
+body.sidebar-collapsed {
+    padding-left: var(--sidebar-width-collapsed);
+}
+
+body.sidebar-collapsed .sidebar {
+    width: var(--sidebar-width-collapsed);
+}
+
+body.sidebar-collapsed .topbar {
+    left: var(--sidebar-width-collapsed);
+}
+
+body.sidebar-collapsed .sidebar .label {
+    display: none;
+}
+
+body.sidebar-collapsed .sidebar-header {
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 6px;
+}
+
+body.sidebar-collapsed .sidebar .logo {
+    width: 64px;
+    height: auto;
+}
+
+body.sidebar-collapsed .sidebar .nav-link {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+/* ---------- Mobile : menu réduit par défaut ---------- */
+@media (max-width: 768px) {
+    body { padding-left: var(--sidebar-width-collapsed); }
+    .sidebar { width: var(--sidebar-width-collapsed); }
+    .topbar { left: var(--sidebar-width-collapsed); }
+    .sidebar .label { display: none; }
+
+    .sidebar-header {
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 6px;
+    }
+
+    .sidebar .logo {
+        width: 64px;
+        height: auto;
+    }
+
+    .sidebar .nav-link {
+        justify-content: center;
+        padding: 12px 0;
+    }
+}
+
+/* ---------- Formulaire (page Login) ---------- */
+.form {
+    max-width: 420px;
+    margin: 24px 0;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.form div {
+    margin-bottom: 16px;
+}
+
+.form label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--muted);
+}
+
+.form input {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.form input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.form button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+}
+
+.form a {
+    color: var(--muted);
+}
+
+.form a:hover {
+    color: #fff;
+}
+
+/* ===== Éditeur de guides ===== */
+.btn-guidener {
+    display: inline-block; padding: 8px 16px; border: none; border-radius: 8px;
+    background: var(--accent); color: #fff; cursor: pointer;
+}
+.btn-guidener:hover { color: #fff; text-decoration: none; filter: brightness(1.1); }
+
+.editor-layout {
+    display: grid; grid-template-columns: minmax(320px, 420px) 1fr;
+    gap: 24px; align-items: start;
+}
+.editor-panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; position: sticky; top: calc(var(--topbar-height) + 16px);
+    max-height: calc(100vh - var(--topbar-height) - 48px); overflow-y: auto;
+}
+.editor-section { font-size: 1rem; margin: 8px 0 12px; color: var(--text); }
+.editor-field { display: block; margin-bottom: 12px; color: var(--muted); font-size: 0.9rem; }
+.editor-field input, .editor-field textarea, .editor-field select {
+    display: block; width: 100%; margin-top: 4px; padding: 8px 10px;
+    background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+}
+
+.guide-meta {
+    margin-bottom: 4px; opacity: 0.7; font-size: 0.8em;
+    text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+/* Page Guides : jeux, types, guides */
+.game-grid, .guide-grid {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.game-card {
+    display: flex; flex-direction: column; gap: 4px; padding: 24px 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    color: var(--text);
+}
+.game-card span { color: var(--muted); font-size: 0.9rem; }
+.game-card:hover { border-color: var(--accent); color: #fff; text-decoration: none; }
+
+.category-title { margin: 32px 0 16px; font-size: 1.3rem; }
+
+.guide-card {
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    color: var(--text);
+}
+.guide-card i { width: 24px; text-align: center; color: var(--accent); font-size: 1.2rem; }
+.guide-card:hover { border-color: var(--accent); color: #fff; text-decoration: none; }
+.editor-field input[type="color"] { height: 38px; padding: 2px; }
+.block-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+.block-head { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.block-head strong { flex: 1; text-transform: capitalize; }
+.btn-small {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 2px 10px; cursor: pointer;
+}
+.btn-small:hover { border-color: var(--accent); }
+.add-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ===== Affichage d'un guide ===== */
+.guide-page {
+    padding: 32px; min-height: 300px; border: 1px solid var(--border);
+    border-radius: 12px; background-size: cover; background-position: center;
+}
+.guide-page h1 {
+    border-bottom: 3px solid var(--guide-accent, var(--accent));
+    padding-bottom: 8px; margin-bottom: 24px;
+}
+.guide-page h2 { color: var(--guide-accent, var(--accent)); margin: 24px 0 12px; }
+.guide-page figure { margin: 16px 0; }
+.guide-page img { max-width: 100%; height: auto; border-radius: 8px; }
+.guide-page figcaption { opacity: 0.7; font-size: 0.85em; }
+
+.tierlist { margin: 16px 0; border: 1px solid var(--border); }
+.tier-row { display: flex; border-bottom: 1px solid var(--border); background: rgba(0, 0, 0, 0.25); }
+.tier-label {
+    flex: 0 0 80px; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.5rem; color: #111;
+}
+.tier-items { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; min-height: 64px; align-items: center; }
+.tier-item { padding: 6px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+
+
+@media (max-width: 992px) {
+    .editor-layout { grid-template-columns: 1fr; }
+    .editor-panel { position: static; max-height: none; }
+}
+
+/* ===== Édition directement sur l'aperçu ===== */
+.guide-page:focus { outline: none; }
+.guide-page [contenteditable] { min-height: 1.4em; }
+.guide-page [contenteditable]:hover { outline: 1px dashed var(--border); outline-offset: 4px; }
+.guide-page [contenteditable]:focus,
+.guide-page figure:focus,
+.guide-page .tierlist:focus {
+    outline: 2px solid var(--guide-accent, var(--accent));
+    outline-offset: 4px;
+}
+/* Texte grisé quand un élément est vide, pour qu'on voie où cliquer */
+.guide-page [contenteditable]:empty::before { content: 'Type here…'; opacity: 0.4; }
+
+.editor-note { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }

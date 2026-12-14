@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guidener - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+    <header>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a class="sidebar-brand" href="../index.html">
+                    <img src="../assets/images/guidener_logo_refait-removebg-preview.png" alt="guidener logo" class="logo">
+                </a>
+                <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Réduire ou agrandir le menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="../index.html">
+                        <i class="fas fa-home"></i><span class="label">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../pages/guide.html">
+                        <i class="fas fa-book"></i><span class="label">Guides</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../pages/about.html">
+                        <i class="fas fa-info-circle"></i><span class="label">About</span>
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="../pages/contact.html">
+                        <i class="fas fa-envelope"></i><span class="label">Contact</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <div class="topbar">
+            <button class="topbar-search" type="button" aria-label="Search Guidener">
+                <i class="fas fa-search"></i><span>Search Guidener</span>
+            </button>
+            <a class="topbar-signin" href="../pages/login.html">
+                <i class="far fa-user"></i><span>Sign In</span>
+            </a>
+        </div>
+    </header>
+    
+    <main>
+        <section class="hero">
+            <h1>Welcome to Sign up menu</h1>
+            <p>Please enter your details to create an account.</p>
+        </section>
+    
+
+        <form class="form">
+            <h2>Sign Up</h2>
+            <div>  
+                <label for="email">Email :</label>
+                <input type="email" name="email" id="email" placeholder="exemple@gmail.com" required>
+            </div>
+
+            <div>
+                <label for="pwd">PassWord :</label>
+                <input type="password" name="pwd" id="pwd" placeholder="Votre mot de passe" required> 
+            </div>
+
+            <div>
+                <label for="confirm_pwd">Confirm PassWord :</label>
+                <input type="password" name="confirm_pwd" id="confirm_pwd" placeholder="Confirmez votre mot de passe" required>
+            </div>
+   
+            <button type="submit">Log In</button> 
+
+            <div>
+                    <a href="../secondary pages/signup.html">Vous n'avez pas de compte ? Inscrivez-vous ici.</a>
+                </div>
+        </form>
+    </main>
+
+    <script src="../assets/js/sidebar.js"></script>
+</body>
+</html>
